@@ -14,7 +14,11 @@ import pandas as pd
 def resumen_grupo_b(df):
     """Devuelve (cantidad, promedio) del grupo B."""
     # su código aquí
-    return (0, 0.0)
+    grupo = df[df["grupo"] == "B"]
+    cantidad = (grupo["examen"] >= 70).sum()
+    promedio =  round(grupo["examen"].mean(),2)
+
+    return (cantidad, promedio)
 
 
 if __name__ == "__main__":
