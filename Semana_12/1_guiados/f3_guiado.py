@@ -16,3 +16,17 @@ Compruebe: python verificar.py g3
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+import pandas as pd
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+print(datos["Año"] >= 2010) # esto lo que hace es imprimir los datos en true o false donde la condicion se cumpla.
+filtro = datos["Año"] >= 2010 
+print(datos[filtro])# y este print lo que hace es del data frame datos muestreme los que estan filtrados a partir del 2010
+desde_2010 = datos[filtro]
+print(desde_2010,"\nCantidad Registros:" , len(desde_2010))
+
+filtro = datos["Nacimientos"] > 80000
+muchos_nacimientos = datos[filtro]
+print(muchos_nacimientos, "\nCantidad años: ", len(muchos_nacimientos))

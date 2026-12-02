@@ -2,7 +2,7 @@
 Cargue el CSV en datos y cree:
 
   dos_mil     años del 2000 al 2009
-  criticos    menos de 60000 nacimientos Y más de 25000 defunciones
+  criticos    menos de 60000 nacimientos O más de 25000 defunciones
   orillas     años anteriores a 1955 O posteriores a 2020
   intermedios desde el año 2000, con nacimientos entre 70000 y 75000
 
@@ -17,3 +17,28 @@ Compruebe: python verificar.py r4
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+import pandas as pd
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+
+filtro = (datos['Año'] >= 2000) & (datos["Año"] <= 2009)
+dosmil = datos[filtro]
+
+print("\n Decada de los dosmil \n", dosmil)
+
+filtro = (datos["Nacimientos"] < 60000 ) | (datos["Defunciones"] > 25000)
+criticos = datos[filtro]
+
+print("\nVectores Criticos: \n",criticos)
+
+filtro = (datos["Año"] < 1955 ) | (datos["Año"] > 2020)
+orillas = datos[filtro]
+
+print("\nVectores Orillas: \n",orillas)
+
+filtro = (datos["Año"] >= 2000) & (datos["Nacimientos"].between(70000,75000))
+intermedios = datos[filtro]
+
+print("\nVectores Intermedios: \n",intermedios)

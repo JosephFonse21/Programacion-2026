@@ -16,3 +16,13 @@ Compruebe: python verificar.py g5
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+import pandas as pd
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+
+datos["Saldo"] = (datos["Nacimientos"]) - (datos["Defunciones"])
+saldo = datos["Saldo"]
+
+print(saldo)
