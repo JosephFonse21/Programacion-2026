@@ -43,3 +43,35 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
+
+def filtrar_periodo(df, inicio, fin):
+     filtro = (df["Año"] >= inicio) & (df["Año"] <= fin)
+     return df[filtro] 
+
+def resumen(df):
+    return{
+        "anios": len(df),
+        "total_nacimientos" : int(df["Nacimientos"].sum()),
+        "total_defunciones" : int(df["Defunciones"].sum()),
+        "promedio_nacimientos" : int(df["Nacimientos"].mean())
+    }
+def anios_saldo_menor(df, limite):
+    filtro = df["Saldo"] < limite
+    return df.loc[filtro, ["Año", "Saldo"]]
+ 
+def anio_mayor(df, columna):
+    filtro = df[columna].idxmax()
+    fila = df.loc[filtro]
+    return (int(fila["Año"]), int(fila[columna]))
+
+if __name__ == "__main__":
+    from datos import preparar_datos
+
+    tabla = preparar_datos()
+    if tabla is not None:
+        print(filtrar_periodo(tabla, 1950, 1955))
+        print(anios_saldo_menor(tabla, 32505))
+        print(resumen(tabla))
+        print(anio_mayor(tabla, "Defunciones"))
+
+

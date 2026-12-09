@@ -34,3 +34,40 @@ Compruebe: python verificar.py app
 """
 
 # Escriba TODO su código debajo de esta línea
+import matplotlib.pyplot as plt
+from pathlib import Path
+from datos import preparar_datos
+from analisis import filtrar_periodo, resumen
+from graficos import graficar_tendencia
+df = preparar_datos()
+if df is None:
+    input("Cerrando el sistema porque no se pudo cargar los datos. Presione Enter para salir. . .")
+else:
+    while True:
+      print("\nMenú de opciones:")
+      print("1. Resumen general")
+      print("2. Ver un periodo")
+      print("3. Años con saldo menor que un límite")
+      print("4. Año récord de nacimientos y de defunciones")
+      print("5. Mi pregunta")
+      print("6. Gráfico de tendencia")
+      print("7. Gráfico de un periodo")
+      print("8. Barras del saldo de un periodo")
+      print("0. Salir")
+      opcion = input("Ingrese el número de la opción deseada: ").strip()
+      if opcion == "1":
+          resumen_general = resumen(df)
+          print("Resumen general:", resumen_general)
+      elif opcion == "2":
+          inicio = int(input("Ingrese el año inicial: "))
+          fin = int(input("Ingrese el año final: "))
+          periodo_df = filtrar_periodo(df, inicio, fin)
+          print(f"Datos del periodo {inicio}-{fin}:\n", periodo_df)
+      elif opcion == "6": 
+            archivo = Path(__file__).parent / "grafico.png"
+            ejes = graficar_tendencia(df, archivo)
+            plt.show()
+      elif opcion == "0":
+          print("Saliendo del sistema. ¡Hasta luego!")
+          break
+            
