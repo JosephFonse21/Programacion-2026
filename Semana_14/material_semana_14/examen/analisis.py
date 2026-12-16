@@ -43,3 +43,79 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+
+from fundamentos import a_gwh
+
+
+def filtrar_periodo(datos, inicio, fin):
+     filtro = (datos["Año"] >= inicio) & (datos["Año"] <= fin)
+     return datos[filtro]
+
+def resumen(datos):
+     if datos.empty:
+          return {
+               "registros": 0,
+               "plantas": 0,
+               "total_gwh": 0.0,
+               "porcentaje_hidrica": 0.0
+          }
+     suma_total = datos["Energia_Total"].sum()
+     total_gwh = round(suma_total / 1000000, 1)
+     filtro_hidrica = datos["Fuente"] == "Hídrica"
+     suma_hidrica = datos[filtro_hidrica]["Energia_Total"].sum()
+     porcentaje_hidrica = round(suma_hidrica / suma_total * 100, 1)
+     return {
+          "registros": len(datos),
+          "plantas": datos["Planta"].nunique(),
+          "total_gwh": total_gwh,
+          "porcentaje_hidrica": porcentaje_hidrica
+     }
+     
+def planta_record(datos, anio):
+     filtro_anio = datos["Año"] == anio
+     datos_anio = datos[filtro_anio]
+     if datos_anio.empty:
+          return None
+     suma_por_planta = datos_anio.groupby("Planta")["Energia_Total"].sum()
+     planta_max = suma_por_planta.idxmax()
+     energia_max = int(suma_por_planta.max())
+     return (planta_max, energia_max)  
+
+def gwh_generados_mi_anio(datos):
+    mi_anio = int(input("Ingrese el año que desea conocer información: "))
+    mi_fuente = "Hídrica"
+    filtro = (datos["Fuente"] == mi_fuente) & (datos["Año"] == mi_anio)
+    energia_total = datos[filtro]["Energia_Total"].sum()
+    energia_gwh = a_gwh(energia_total)
+    return energia_gwh
+
+
+def porcentaje_mi_anio_del_total(datos):
+    mi_anio = int(input("Ingrese el año que desea conocer información: "))
+    filtro_anio = datos["Año"] == mi_anio
+    datos_mi_anio = datos[filtro_anio]
+    energia_mi_anio = datos_mi_anio["Energia_Total"].sum()
+    energia_total = datos["Energia_Total"].sum()
+    return round(energia_mi_anio / energia_total * 100, 1)
+
+def gwh_generados_por_mi_planta(datos):
+    mi_planta = "Reventazón"
+    filtro = datos["Planta"] == mi_planta
+    energia_total = datos[filtro]["Energia_Total"].sum()
+    energia_gwh = a_gwh(energia_total)
+    return energia_gwh
+
+
+
+
+if __name__ == "__main__":
+     from datos import preparar_datos
+
+     datos = preparar_datos()
+     if datos is not None:
+          print(filtrar_periodo(datos, 2019,2020))
+          print(resumen(datos))
+          print(planta_record(datos, 2019))
+          print(gwh_generados_mi_anio(datos))
+          print(porcentaje_mi_anio_del_total(datos))
+          print(gwh_generados_por_mi_planta(datos))

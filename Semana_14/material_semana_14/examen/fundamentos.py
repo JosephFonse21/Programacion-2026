@@ -43,3 +43,61 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+
+
+
+def a_gwh(kwh):
+    gwh = kwh / 1000000
+    return round(gwh, 1)
+
+def pedir_anio(minimo, maximo):
+    while True:
+        try:
+            anio = int(input(f"Escriba un año entre {minimo} y {maximo}: "))
+            if minimo <= anio and anio <= maximo:
+                return anio
+            else:
+                print(f"El Año escrito esta fuera de rango. Debe estar entre {minimo} y {maximo}.")
+        except ValueError:
+            print("La entrada es inválida. Escriba un número entero.")
+
+registros = [
+        {"punta": 10767263, 
+         "valle": 18172604, 
+         "noche": 19324678}] 
+
+def periodo_dominante(registros):
+    contador = {"punta": 0, 
+                "valle": 0, 
+                "noche": 0}
+    for registro in registros:
+        energia_punta = registro.get("punta", 0)
+        energia_valle = registro.get("valle", 0)
+        energia_noche = registro.get("noche", 0)
+        
+        maximo = max(energia_punta, energia_valle, energia_noche)
+        
+        if energia_punta == maximo:
+            contador["punta"] += 1
+        elif energia_valle == maximo:
+            contador["valle"] += 1
+        else:
+            contador["noche"] += 1
+            
+    return contador
+
+
+
+if __name__ == "__main__":
+
+    # Funcion  de a_gwh
+    print(a_gwh(4562000))  
+    
+
+    # Funncion de pedir_anio
+    anio_valido = pedir_anio(2000, 2025)
+    print(f"Año válido ingresado: {anio_valido}")
+
+    # Funcion de periodo_dominante
+    resultado_periodo = periodo_dominante(registros)
+    print(resultado_periodo)  

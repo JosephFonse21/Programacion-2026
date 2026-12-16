@@ -35,3 +35,23 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+import matplotlib.pyplot as plt
+
+def graficar_por_anio(datos, archivo):
+  datos_agrupados = datos.groupby("Año")["Energia_Total"].sum() / 1000000
+  ejes = datos_agrupados.plot.bar(title="Grafico de Energia total por Año", xlabel="Año", ylabel="Cantidad de Energia en GWh", figsize=(10, 6))
+  plt.savefig(archivo)
+  return ejes
+
+def graficar_por_fuente(datos, archivo):
+  datos_agrupados = datos.groupby("Fuente")["Energia_Total"].sum() / 1000000
+  ejes = datos_agrupados.plot.bar(title="Grafico de Energia total por Fuente", xlabel="Fuente", ylabel="Cantidad de Energia", legend=False, figsize=(10, 6))
+  plt.savefig(archivo)
+  return ejes
+
+if __name__ == "__main__":
+    from datos import preparar_datos
+    datos = preparar_datos()
+    if datos is not None:
+        graficar_por_anio(datos, "grafico_anios.png")
+        graficar_por_fuente(datos, "grafico_fuentes.png")

@@ -33,3 +33,34 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+
+from pathlib import Path
+
+import pandas as pd
+
+RUTA = Path(__file__).parent / "generacion_electrica_cr.csv"
+
+def cargar_datos(ruta):
+     try:
+          datos = pd.read_csv(ruta)
+          return datos
+     except FileNotFoundError:
+          print(f"Error. No se encontró el archivo {ruta}")
+          return None
+
+def agregar_total(datos):
+     nueva_columna = datos.copy()
+     nueva_columna['Energia_Total'] = nueva_columna['Energia_Punta'] + nueva_columna['Energia_Valle'] + nueva_columna['Energia_Noche']
+     return (nueva_columna) 
+
+def preparar_datos():
+     datos = cargar_datos(RUTA)
+     if datos is None:
+          return None
+     else:
+          return agregar_total(datos)
+
+if __name__ == "__main__":
+      print(preparar_datos().head())
+
+
