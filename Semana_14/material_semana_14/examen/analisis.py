@@ -100,12 +100,19 @@ def porcentaje_mi_anio_del_total(datos):
 
 def gwh_generados_por_mi_planta(datos):
     mi_planta = "Reventazón"
-    filtro = datos["Planta"] == mi_planta
+    mi_anio = 2019
+    filtro = (datos["Planta"] == mi_planta) & (datos["Año"] == mi_anio)
     energia_total = datos[filtro]["Energia_Total"].sum()
     energia_gwh = a_gwh(energia_total)
     return energia_gwh
 
-
+def puesto_mi_planta(datos):
+     mi_anio = 2019
+     filtro_anio = datos["Año"] == mi_anio
+     datos_anio = datos[filtro_anio]
+     suma_por_planta = datos_anio.groupby("Planta")["Energia_Total"].sum()
+     ordenado_por_energia = suma_por_planta.sort_values(ascending = False)
+     return ordenado_por_energia
 
 
 if __name__ == "__main__":
@@ -113,9 +120,5 @@ if __name__ == "__main__":
 
      datos = preparar_datos()
      if datos is not None:
-          print(filtrar_periodo(datos, 2019,2020))
-          print(resumen(datos))
-          print(planta_record(datos, 2019))
-          print(gwh_generados_mi_anio(datos))
-          print(porcentaje_mi_anio_del_total(datos))
-          print(gwh_generados_por_mi_planta(datos))
+         por_mi_planta = gwh_generados_por_mi_planta(datos)
+         print(por_mi_planta)

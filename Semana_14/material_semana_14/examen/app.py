@@ -39,8 +39,8 @@ Revise:    python comprobar.py
 import matplotlib.pyplot as plt
 from pathlib import Path
 from datos import preparar_datos
-from fundamentos import a_gwh, pedir_anio, periodo_dominante
-from analisis import filtrar_periodo, resumen, planta_record,gwh_generados_mi_anio,porcentaje_mi_anio_del_total, gwh_generados_por_mi_planta
+from fundamentos import a_gwh, pedir_anio
+from analisis import filtrar_periodo, resumen, planta_record,gwh_generados_mi_anio,porcentaje_mi_anio_del_total
 from graficos import graficar_por_anio, graficar_por_fuente
 datos = preparar_datos()
 if datos is None:
@@ -81,10 +81,10 @@ else:
           porcentaje_mi_anio = porcentaje_mi_anio_del_total(datos)
           print(f"Porcentaje de mi año del total: {porcentaje_mi_anio}%")
       elif opcion == "6":
-          inicio = int(input("Ingrese el año inicial: "))
-          fin = int(input("Ingrese el año final: "))
-          periodo_datos = filtrar_periodo(datos, inicio, fin)
-          print(f"Datos del periodo {inicio}-{fin}:\n", periodo_datos)
+            inicio = int(input("Ingrese el año inicial: "))
+            fin = int(input("Ingrese el año final: "))
+            periodo_datos = filtrar_periodo(datos, inicio, fin)
+            print(f"Datos del periodo {inicio}-{fin}:\n", periodo_datos)
       elif opcion == "0":
           print("Saliendo del programa.")
           break

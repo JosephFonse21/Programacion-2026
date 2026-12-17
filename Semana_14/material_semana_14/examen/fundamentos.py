@@ -62,9 +62,12 @@ def pedir_anio(minimo, maximo):
             print("La entrada es inválida. Escriba un número entero.")
 
 registros = [
-        {"punta": 10767263, 
-         "valle": 18172604, 
-         "noche": 19324678}] 
+        {"punta": 3, 
+         "valle": 3, 
+         "noche": 3},
+         {"punta": 1,
+          "valle": 2,
+          "noche": 2}] 
 
 def periodo_dominante(registros):
     contador = {"punta": 0, 
